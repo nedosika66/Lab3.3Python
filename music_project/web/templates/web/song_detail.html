@@ -1,0 +1,66 @@
+{% extends 'web/base.html' %}
+
+{% block content %}
+<a href="{% url 'song_list' %}" class="btn">← Назад до списку</a>
+
+<div style="border-bottom: 2px solid #eee; margin-bottom: 20px;">
+    <h1>{{ song.title }}</h1>
+    <h3>Виконавець: {{ song.main_artist.nickname }}</h3>
+</div>
+
+<p><strong>Альбом:</strong> {{ song.album.title|default:"Сингл" }}</p>
+<p><strong>Жанр:</strong> {{ song.genre.name }}</p>
+<p><strong>Рік випуску:</strong> {{ song.release_year }}</p>
+<p><strong>Тривалість:</strong> {{ song.duration|time:"i:s" }}</p>
+
+<hr>
+
+<h4>За участі (Feat):</h4>
+<ul>
+    {% for artist in song.features.all %}
+        <li>{{ artist.nickname }} ({{ artist.country|default:"Країна не вказана" }})</li>
+    {% empty %}
+        <li><i>Немає</i></li>
+    {% endfor %}
+</ul>
+
+<h4>Продюсери:</h4>
+<ul>
+    {% for producer in song.producers.all %}
+        <li>{{ producer.nickname }}</li>
+    {% empty %}
+        <li><i>Не вказано</i></li>
+    {% endfor %}
+</ul>
+
+<h4>Доступність на платформах:</h4>
+<table style="width: 50%;">
+    <tr>
+        <th>Платформа</th>
+        <th>Статус</th>
+    </tr>
+    {% for availability in song.songavailability_set.all %}
+    <tr>
+        <td>{{ availability.platform.name }}</td>
+        <td>
+            {% if availability.is_available %}
+                <span style="color: green; font-weight: bold;">Доступно</span>
+            {% else %}
+                <span style="color: red;">Недоступно</span>
+            {% endif %}
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="2">Інформація відсутня</td></tr>
+    {% endfor %}
+</table>
+
+<div class="mt-20">
+    <a href="{% url 'song_edit' pk=song.pk %}" class="btn">Редагувати</a>
+    
+    <form action="{% url 'song_delete' pk=song.pk %}" method="post" style="display: inline-block;" onsubmit="return confirm('Ви точно хочете видалити цей запис?');">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Видалити</button>
+    </form>
+</div>
+{% endblock %}

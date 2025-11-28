@@ -1,0 +1,39 @@
+{% extends 'web/base.html' %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center;">
+    <h2>Список пісень</h2>
+    <a href="{% url 'song_create' %}" class="btn btn-primary">+ Додати пісню</a>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Назва</th>
+            <th>Виконавець</th>
+            <th>Альбом</th>
+            <th>Рік</th>
+            <th>Дії</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for song in songs %}
+        <tr>
+            <td>{{ song.pk }}</td>
+            <td><strong>{{ song.title }}</strong></td>
+            <td>{{ song.main_artist.nickname }}</td>
+            <td>{{ song.album.title|default:"-" }}</td>
+            <td>{{ song.release_year }}</td>
+            <td>
+                <a href="{% url 'song_detail' pk=song.pk %}" class="btn">Деталі</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6" style="text-align: center;">Список порожній.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

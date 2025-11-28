@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Музична база (Лаб 3)</title>
+    <style>
+        /* Найпростіші стилі, щоб не виглядало "голо" */
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f9f9f9; }
+        
+        /* Просте меню */
+        header { background-color: #0056b3; padding: 15px; color: white; }
+        header a { color: white; text-decoration: none; margin-right: 20px; font-weight: bold; }
+        header a:hover { text-decoration: underline; }
+        
+        /* Контейнер для центрування */
+        .container { width: 80%; margin: 20px auto; background: white; padding: 20px; border: 1px solid #ddd; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        
+        /* Таблиці - класика лабораторних */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background-color: #eee; }
+        
+        /* Кнопки */
+        .btn { display: inline-block; padding: 8px 15px; background-color: #eee; border: 1px solid #ccc; text-decoration: none; color: black; border-radius: 4px; cursor: pointer; }
+        .btn:hover { background-color: #ddd; }
+        .btn-primary { background-color: #007bff; color: white; border-color: #0056b3; }
+        .btn-danger { background-color: #dc3545; color: white; border-color: #bd2130; }
+        
+        /* Відступи */
+        .mt-20 { margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="{% url 'song_list' %}">🎵 Головна</a>
+        <a href="{% url 'external_data' %}">🌍 Зовнішнє API</a>
+        <span style="float: right;">Лабораторна робота №3</span>
+    </header>
+
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+</body>
+</html>
